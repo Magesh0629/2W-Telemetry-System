@@ -1,4 +1,4 @@
-# MB Drive Dynamics — ELM327 Telemetry
+# 2W — ELM327 Telemetry
 
 Arduino firmware for an ESP32-WROVER, 480×320 TFT_eSPI display, and a Bluetooth Classic ELM327 adapter.
 
