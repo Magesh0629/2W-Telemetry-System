@@ -2,5 +2,10 @@
 
 pts::Application application;
 
-void setup() { application.begin(); }
-void loop() { application.loop(); }
+void setup() {
+  application.begin();
+}
+
+void loop() {
+  application.loop();
+}

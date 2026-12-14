@@ -1,0 +1,352 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 880" width="1440" height="880" role="img" aria-label="2W ELM327 Performance Telemetry System Wiring Diagram">
+  <defs>
+    <style>
+      .title { font: 700 22px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F4F8FF; letter-spacing: 0.4px; }
+      .subtitle { font: 400 12.5px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #8CA2BE; }
+      .blk-title { font: 700 12.5px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F4F8FF; letter-spacing: 0.8px; }
+      .blk-sub { font: 500 10.5px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #8496AE; }
+      .pin { font: 600 11px 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #E2ECF8; }
+      .pin-sm { font: 500 9.5px 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #9FB3CC; }
+      .wlbl { font: 700 10px 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .note-h { font: 700 11.5px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; letter-spacing: 0.6px; }
+      .note-t { font: 400 10.5px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #CBD8E8; }
+      .badge { font: 700 9px 'JetBrains Mono', ui-monospace, monospace; }
+      .wire { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-thin { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#131C2A" stroke-width="1"/>
+    </pattern>
+    <marker id="arr-bt" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arr-sig" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#00E5FF"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1440" height="880" fill="#080C12"/>
+  <rect width="1440" height="880" fill="url(#grid)"/>
+
+  <!-- Header Bar -->
+  <rect x="20" y="16" width="1400" height="62" rx="10" fill="#0E1520" stroke="#24344B" stroke-width="1.5"/>
+  <rect x="20" y="16" width="6" height="62" rx="3" fill="#00E5FF"/>
+  <text x="42" y="42" class="title">2W PERFORMANCE TELEMETRY SYSTEM — HARDWARE WIRING DIAGRAM</text>
+  <text x="42" y="62" class="subtitle">ESP32-WROVER (3.3V Logic, Classic BT SPP)  ·  480×320 SPI TFT (ILI9488 / ST7796)  ·  Automotive 12V→5V Protected Power  ·  ELM327 v1.5 OBD-II (ATSP5 / ATSP0)</text>
+  <rect x="1256" y="30" width="144" height="32" rx="6" fill="#0B2A36" stroke="#00E5FF" stroke-width="1"/>
+  <text x="1328" y="50" text-anchor="middle" class="pin" fill="#00E5FF">REV 2.0 · 3.3V IO</text>
+
+  <!-- Section Zone Outlines -->
+  <rect x="20" y="96" width="440" height="346" rx="10" fill="#0C111A" fill-opacity="0.7" stroke="#2B2118" stroke-dasharray="6,4"/>
+  <text x="36" y="116" class="note-h" fill="#FF9F43">1. AUTOMOTIVE POWER &amp; TRANSIENT PROTECTION</text>
+
+  <rect x="20" y="460" width="440" height="222" rx="10" fill="#0C111A" fill-opacity="0.7" stroke="#182C3D" stroke-dasharray="6,4"/>
+  <text x="36" y="480" class="note-h" fill="#38BDF8">2. WIRELESS OBD-II LINK (BLUETOOTH CLASSIC SPP)</text>
+
+  <rect x="486" y="96" width="420" height="586" rx="10" fill="#0C111A" fill-opacity="0.7" stroke="#1D3347" stroke-dasharray="6,4"/>
+  <text x="502" y="116" class="note-h" fill="#00E5FF">3. MCU &amp; BACKLIGHT / INPUT INTERFACE</text>
+
+  <rect x="932" y="96" width="488" height="586" rx="10" fill="#0C111A" fill-opacity="0.7" stroke="#262040" stroke-dasharray="6,4"/>
+  <text x="948" y="116" class="note-h" fill="#C084FC">4. 480×320 SPI TFT DISPLAY (14-PIN HEADER)</text>
+
+  <!-- ==================== 1. POWER STAGE ==================== -->
+  <!-- Bike 12V Ignition Source -->
+  <rect x="38" y="138" width="128" height="122" rx="8" fill="#181214" stroke="#FF4757" stroke-width="1.8"/>
+  <text x="102" y="160" text-anchor="middle" class="blk-title">MOTORCYCLE</text>
+  <text x="102" y="176" text-anchor="middle" class="blk-sub">Switched IGN</text>
+  <text x="102" y="191" text-anchor="middle" class="pin-sm">11.5–14.5 V DC</text>
+  <circle cx="166" cy="212" r="5" fill="#FF4757"/>
+  <text x="155" y="216" text-anchor="end" class="pin">+12V</text>
+  <circle cx="166" cy="242" r="5" fill="#64748B"/>
+  <text x="155" y="246" text-anchor="end" class="pin">GND</text>
+
+  <!-- Fuse 2A -->
+  <line x1="171" y1="212" x2="196" y2="212" class="wire" stroke="#FF4757"/>
+  <rect x="196" y="201" width="52" height="22" rx="4" fill="#1E1712" stroke="#FFB300" stroke-width="1.8"/>
+  <path d="M 206 212 Q 214 205 222 212 T 238 212" fill="none" stroke="#FFB300" stroke-width="1.8"/>
+  <text x="222" y="193" text-anchor="middle" class="pin-sm" fill="#FFB300">F1: 2A</text>
+  <text x="222" y="236" text-anchor="middle" class="pin-sm">Blade</text>
+
+  <!-- 1N5822 Schottky Diode (reverse polarity) -->
+  <line x1="248" y1="212" x2="274" y2="212" class="wire" stroke="#FF4757"/>
+  <polygon points="274,202 296,212 274,222" fill="#FF9F43" stroke="#FF9F43" stroke-width="1"/>
+  <line x1="297" y1="200" x2="297" y2="224" stroke="#FF9F43" stroke-width="3"/>
+  <text x="286" y="192" text-anchor="middle" class="pin-sm" fill="#FF9F43">D1: 1N5822</text>
+  <text x="286" y="236" text-anchor="middle" class="pin-sm">Rev. Pol.</text>
+
+  <!-- Node to TVS & Buck VIN+ -->
+  <line x1="298" y1="212" x2="338" y2="212" class="wire" stroke="#FF4757"/>
+  <circle cx="322" cy="212" r="3.5" fill="#FF4757"/>
+  <!-- SMBJ18A TVS to GND -->
+  <line x1="322" y1="212" x2="322" y2="246" class="wire-thin" stroke="#FF4757"/>
+  <rect x="307" y="246" width="30" height="32" rx="4" fill="#181214" stroke="#FF6B81" stroke-width="1.5"/>
+  <polygon points="315,270 322,256 329,270" fill="#FF6B81"/>
+  <path d="M 314 256 L 330 256 M 314 256 L 311 259 M 330 256 L 333 253" stroke="#FF6B81" stroke-width="1.6" fill="none"/>
+  <text x="322" y="293" text-anchor="middle" class="pin-sm" fill="#FF6B81">SMBJ18A</text>
+  <text x="322" y="305" text-anchor="middle" class="pin-sm">TVS Clamp</text>
+  <line x1="322" y1="278" x2="322" y2="330" class="wire-thin" stroke="#64748B"/>
+  <circle cx="322" cy="330" r="3.5" fill="#64748B"/>
+
+  <!-- Ground rail in Power stage -->
+  <polyline points="171,242 184,242 184,330 434,330" class="wire" stroke="#64748B"/>
+
+  <!-- 12V -> 5V Buck Converter -->
+  <rect x="338" y="154" width="106" height="196" rx="8" fill="#111A26" stroke="#FF9F43" stroke-width="1.8"/>
+  <text x="391" y="178" text-anchor="middle" class="blk-title">12V → 5V</text>
+  <text x="391" y="194" text-anchor="middle" class="blk-sub">BUCK MODULE</text>
+  <text x="391" y="212" text-anchor="middle" class="pin-sm">LM2596 /</text>
+  <text x="391" y="225" text-anchor="middle" class="pin-sm">MP1584EN</text>
+  <text x="391" y="241" text-anchor="middle" class="pin-sm" fill="#00E676">Rated ≥ 2A</text>
+  <text x="391" y="256" text-anchor="middle" class="pin-sm" fill="#FFB300">Dial 5.0V</text>
+  <text x="391" y="268" text-anchor="middle" class="pin-sm" fill="#FFB300">before wire!</text>
+
+  <circle cx="338" cy="212" r="4.5" fill="#FF4757"/>
+  <text x="346" y="216" class="pin-sm">IN+</text>
+  <circle cx="338" cy="330" r="4.5" fill="#64748B"/>
+  <text x="346" y="334" class="pin-sm">IN−</text>
+
+  <circle cx="444" cy="212" r="4.5" fill="#FF6B35"/>
+  <text x="436" y="216" text-anchor="end" class="pin-sm">5V+</text>
+  <circle cx="444" cy="330" r="4.5" fill="#64748B"/>
+  <text x="436" y="334" text-anchor="end" class="pin-sm">OUT−</text>
+
+  <!-- Decoupling caps note box -->
+  <rect x="38" y="356" width="406" height="68" rx="7" fill="#121822" stroke="#253449"/>
+  <text x="52" y="376" class="pin" fill="#FF9F43">OUTPUT FILTERING (PLACE NEAR ESP32 5V / GND)</text>
+  <text x="52" y="394" class="note-t">• C1: 470 µF / 16–25V electrolytic cap (absorbs BT Classic TX bursts up to 350 mA)</text>
+  <text x="52" y="410" class="note-t">• C2: 100 nF ceramic cap across 5V &amp; GND (suppresses ignition / buck ripple)</text>
+
+  <!-- ==================== 2. OBD-II & ELM327 ==================== -->
+  <rect x="38" y="502" width="150" height="148" rx="8" fill="#101824" stroke="#38BDF8" stroke-width="1.6"/>
+  <text x="113" y="526" text-anchor="middle" class="blk-title">BIKE OBD PORT</text>
+  <text x="113" y="542" text-anchor="middle" class="blk-sub">6-Pin Euro5 / BS6</text>
+  <text x="113" y="556" text-anchor="middle" class="blk-sub">(via 16-pin adapter)</text>
+  <line x1="54" y1="570" x2="172" y2="570" stroke="#21354D"/>
+  <text x="56" y="588" class="pin-sm">Pin 7  : K-Line (ATSP5)</text>
+  <text x="56" y="604" class="pin-sm">Pin 6/14: CAN H/L (opt)</text>
+  <text x="56" y="620" class="pin-sm">Pin 16 : +12V VBAT</text>
+  <text x="56" y="636" class="pin-sm">Pin 4/5: Chassis GND</text>
+
+  <line x1="188" y1="576" x2="232" y2="576" class="wire" stroke="#38BDF8"/>
+  <text x="210" y="566" text-anchor="middle" class="pin-sm" fill="#38BDF8">PLUG</text>
+
+  <rect x="232" y="502" width="194" height="148" rx="8" fill="#0F1C2A" stroke="#00E5FF" stroke-width="1.8"/>
+  <text x="329" y="526" text-anchor="middle" class="blk-title">ELM327 v1.5</text>
+  <text x="329" y="542" text-anchor="middle" class="blk-sub">BT Classic SPP Dongle</text>
+  <rect x="256" y="556" width="146" height="22" rx="4" fill="#0B2E3B" stroke="#00E5FF" stroke-width="0.9"/>
+  <text x="329" y="571" text-anchor="middle" class="badge" fill="#00E5FF">PIN: 1234 (OR 0000)</text>
+  <text x="248" y="598" class="pin-sm">Names: OBDII, OBD2,</text>
+  <text x="248" y="613" class="pin-sm">ELM327, V-LINK, KONNWEI</text>
+  <text x="248" y="632" class="pin-sm" fill="#FFB300">Note: BLE-only v2.2</text>
+  <text x="248" y="644" class="pin-sm" fill="#FFB300">dongles will NOT pair</text>
+
+  <!-- Wireless BT Link to ESP32 Antenna -->
+  <path d="M 426 576 L 520 576 L 520 492" fill="none" stroke="#38BDF8" stroke-width="2.4" stroke-dasharray="7,5" marker-start="url(#arr-bt)" marker-end="url(#arr-bt)"/>
+  <rect x="434" y="548" width="118" height="22" rx="11" fill="#092133" stroke="#38BDF8" stroke-width="1"/>
+  <text x="493" y="562" text-anchor="middle" class="badge" fill="#38BDF8">BT CLASSIC 2.4GHz</text>
+
+  <!-- ==================== 3. ESP32-WROVER ==================== -->
+  <rect x="536" y="138" width="234" height="346" rx="10" fill="#101824" stroke="#00E5FF" stroke-width="2"/>
+  <!-- PCB Antenna visual -->
+  <rect x="596" y="138" width="114" height="28" rx="4" fill="#0A1019" stroke="#334863"/>
+  <path d="M 612 160 L 612 146 L 624 146 L 624 156 L 636 156 L 636 146 L 648 146 L 648 156 L 660 156 L 660 146 L 672 146 L 672 156 L 684 156 L 684 146 L 694 146 L 694 160" fill="none" stroke="#D4AF37" stroke-width="1.8"/>
+  <text x="653" y="186" text-anchor="middle" class="blk-title">ESP32-WROVER</text>
+  <text x="653" y="201" text-anchor="middle" class="blk-sub">DevKit · Dual-Core · PSRAM</text>
+  <rect x="582" y="210" width="142" height="20" rx="4" fill="#172436" stroke="#2D4361"/>
+  <text x="653" y="224" text-anchor="middle" class="badge" fill="#9FB3CC">ALL GPIOs ARE 3.3V MAX</text>
+
+  <!-- Left pins on ESP32 (Power + Button) -->
+  <circle cx="536" cy="212" r="5" fill="#FF6B35"/>
+  <text x="546" y="216" class="pin">5V / VIN</text>
+
+  <circle cx="536" cy="252" r="5" fill="#FACC15"/>
+  <text x="546" y="256" class="pin">3V3 OUT</text>
+
+  <circle cx="536" cy="330" r="5" fill="#64748B"/>
+  <text x="546" y="334" class="pin">GND</text>
+
+  <circle cx="536" cy="402" r="5" fill="#F472B6"/>
+  <text x="546" y="406" class="pin">GPIO 33</text>
+  <text x="546" y="419" class="pin-sm">INPUT_PULLUP</text>
+
+  <!-- Right pins on ESP32 (SPI + BL) -->
+  <circle cx="770" cy="248" r="5" fill="#22D3EE"/>
+  <text x="760" y="252" text-anchor="end" class="pin">GPIO 15 (CS)*</text>
+
+  <circle cx="770" cy="278" r="5" fill="#A78BFA"/>
+  <text x="760" y="282" text-anchor="end" class="pin">GPIO 4 (RST)</text>
+
+  <circle cx="770" cy="308" r="5" fill="#FB923C"/>
+  <text x="760" y="312" text-anchor="end" class="pin">GPIO 2 (DC)*</text>
+
+  <circle cx="770" cy="338" r="5" fill="#4ADE80"/>
+  <text x="760" y="342" text-anchor="end" class="pin">GPIO 23 (MOSI)</text>
+
+  <circle cx="770" cy="368" r="5" fill="#FDE047"/>
+  <text x="760" y="372" text-anchor="end" class="pin">GPIO 18 (SCK)</text>
+
+  <circle cx="770" cy="398" r="5" fill="#94A3B8"/>
+  <text x="760" y="402" text-anchor="end" class="pin">GPIO 19 (MISO)</text>
+
+  <circle cx="770" cy="442" r="5" fill="#F43F5E"/>
+  <text x="760" y="446" text-anchor="end" class="pin">GPIO 32 (BL)</text>
+
+  <!-- USB port icon at bottom of ESP32 -->
+  <rect x="625" y="466" width="56" height="22" rx="3" fill="#253140" stroke="#64748B" stroke-width="1.2"/>
+  <text x="653" y="481" text-anchor="middle" class="badge" fill="#CBD5E1">USB</text>
+
+  <!-- Strapping footnote inside ESP32 -->
+  <text x="653" y="458" text-anchor="middle" class="pin-sm" fill="#FFB300">*Strapping pins (DC→27 alt)</text>
+
+  <!-- Optional Handlebar Mode Button -->
+  <rect x="572" y="514" width="150" height="72" rx="8" fill="#18121D" stroke="#F472B6" stroke-width="1.5"/>
+  <text x="647" y="534" text-anchor="middle" class="blk-title" fill="#F9A8D4">MODE BUTTON</text>
+  <text x="647" y="548" text-anchor="middle" class="pin-sm">Optional · NO Tactile</text>
+  <text x="647" y="564" text-anchor="middle" class="pin-sm">Tap: Screen · 0.8s: Theme</text>
+  <text x="647" y="576" text-anchor="middle" class="pin-sm">2.8s Hold: Reset Trip</text>
+  <polyline points="531,402 504,402 504,540 572,540" class="wire" stroke="#F472B6"/>
+  <polyline points="722,540 738,540 738,608 494,608 494,330 531,330" class="wire-thin" stroke="#64748B"/>
+  <circle cx="494" cy="330" r="3.5" fill="#64748B"/>
+
+  <!-- High-Side Backlight PWM Driver Box -->
+  <rect x="546" y="600" width="340" height="68" rx="8" fill="#1B1218" stroke="#F43F5E" stroke-width="1.5"/>
+  <text x="560" y="619" class="pin" fill="#FB7185">HIGH-SIDE BACKLIGHT PWM (ACTIVE-HIGH · 5 kHz)</text>
+  <text x="560" y="635" class="pin-sm">GPIO 32 → 1 kΩ → Q1 (2N2222) B  |  E → GND  |  C → 10 kΩ→3V3 &amp; Q2 G</text>
+  <text x="560" y="649" class="pin-sm">Q2 (AO3401 P-MOS): Source → 3V3  |  Drain → TFT LED (pin 8)</text>
+  <text x="560" y="661" class="pin-sm" fill="#9FB3CC">Skip Q1/Q2 &amp; use 330 Ω direct ONLY if TFT PCB has onboard J3Y transistor.</text>
+
+  <!-- Route GPIO 32 into driver box and out to TFT LED -->
+  <polyline points="775,442 798,442 798,600" class="wire" stroke="#F43F5E"/>
+  <polyline points="886,634 912,634 912,398 994,398" class="wire" stroke="#F43F5E"/>
+
+  <!-- Power Wires: Buck -> ESP32 -> TFT -->
+  <line x1="449" y1="212" x2="531" y2="212" class="wire" stroke="#FF6B35"/>
+  <circle cx="470" cy="212" r="3.5" fill="#FF6B35"/>
+  <text x="490" y="204" text-anchor="middle" class="wlbl" fill="#FF6B35">+5V</text>
+
+  <!-- +5V branch overhead to TFT VCC -->
+  <polyline points="470,212 470,126 958,126 958,188 994,188" class="wire" stroke="#FF6B35"/>
+  <text x="716" y="121" text-anchor="middle" class="wlbl" fill="#FF6B35">+5V RAIL (TO TFT VCC IF ONBOARD 3.3V LDO PRESENT; ELSE USE 3V3)</text>
+
+  <!-- 3V3 reference label -->
+  <polyline points="531,252 514,252 514,648 546,648" class="wire-thin" stroke="#FACC15" stroke-dasharray="4,3"/>
+  <text x="524" y="246" text-anchor="end" class="wlbl" fill="#FACC15">3V3</text>
+
+  <!-- Common GND wire Buck -> ESP32 -> TFT -->
+  <line x1="449" y1="330" x2="531" y2="330" class="wire" stroke="#64748B"/>
+  <text x="468" y="346" text-anchor="middle" class="wlbl" fill="#94A3B8">GND</text>
+  <polyline points="494,330 494,672 958,672 958,218 994,218" class="wire" stroke="#64748B"/>
+
+  <!-- ==================== 4. 480x320 SPI TFT ==================== -->
+  <rect x="994" y="150" width="406" height="462" rx="12" fill="#1A0E12" stroke="#991B1B" stroke-width="2.2"/>
+  <!-- Red PCB mounting holes -->
+  <circle cx="1012" cy="168" r="6" fill="#080C12" stroke="#D4AF37" stroke-width="2"/>
+  <circle cx="1382" cy="168" r="6" fill="#080C12" stroke="#D4AF37" stroke-width="2"/>
+  <circle cx="1012" cy="594" r="6" fill="#080C12" stroke="#D4AF37" stroke-width="2"/>
+  <circle cx="1382" cy="594" r="6" fill="#080C12" stroke="#D4AF37" stroke-width="2"/>
+
+  <!-- Mini TFT screen inset -->
+  <rect x="1152" y="194" width="222" height="366" rx="6" fill="#080B10" stroke="#334155" stroke-width="1.5"/>
+  <text x="1263" y="248" text-anchor="middle" class="blk-title" fill="#00E5FF">3.5" / 4.0" TFT</text>
+  <text x="1263" y="268" text-anchor="middle" class="blk-sub">480 × 320 SPI</text>
+  <text x="1263" y="294" text-anchor="middle" class="pin-sm">ILI9488 (default)</text>
+  <text x="1263" y="310" text-anchor="middle" class="pin-sm">ST7796 / ILI9486</text>
+  <rect x="1182" y="336" width="162" height="64" rx="6" fill="#0F1724" stroke="#22354D"/>
+  <text x="1263" y="357" text-anchor="middle" class="pin" fill="#FACC15">VCC / LDO CHECK</text>
+  <text x="1263" y="373" text-anchor="middle" class="pin-sm">U1 (662K/AMS1117)</text>
+  <text x="1263" y="388" text-anchor="middle" class="pin-sm">present → 5V to VCC</text>
+  <rect x="1182" y="416" width="162" height="54" rx="6" fill="#0F1724" stroke="#22354D"/>
+  <text x="1263" y="438" text-anchor="middle" class="pin" fill="#00E676">SPI CLOCK</text>
+  <text x="1263" y="454" text-anchor="middle" class="pin-sm">27 MHz (up to 40 MHz)</text>
+  <text x="1263" y="514" text-anchor="middle" class="pin-sm">setRotation(1)</text>
+  <text x="1263" y="530" text-anchor="middle" class="pin-sm">Landscape Mode</text>
+
+  <!-- 14-Pin Header Labels -->
+  <circle cx="994" cy="188" r="5" fill="#FF6B35"/>
+  <text x="1006" y="192" class="pin">1  VCC (5V*)</text>
+
+  <circle cx="994" cy="218" r="5" fill="#64748B"/>
+  <text x="1006" y="222" class="pin">2  GND</text>
+
+  <circle cx="994" cy="248" r="5" fill="#22D3EE"/>
+  <text x="1006" y="252" class="pin">3  CS</text>
+
+  <circle cx="994" cy="278" r="5" fill="#A78BFA"/>
+  <text x="1006" y="282" class="pin">4  RESET</text>
+
+  <circle cx="994" cy="308" r="5" fill="#FB923C"/>
+  <text x="1006" y="312" class="pin">5  DC / RS</text>
+
+  <circle cx="994" cy="338" r="5" fill="#4ADE80"/>
+  <text x="1006" y="342" class="pin">6  SDI (MOSI)</text>
+
+  <circle cx="994" cy="368" r="5" fill="#FDE047"/>
+  <text x="1006" y="372" class="pin">7  SCK</text>
+
+  <circle cx="994" cy="398" r="5" fill="#F43F5E"/>
+  <text x="1006" y="402" class="pin">8  LED (BL)</text>
+
+  <circle cx="994" cy="428" r="5" fill="#94A3B8"/>
+  <text x="1006" y="432" class="pin">9  SDO (MISO)†</text>
+
+  <!-- Touch pins 10-14 unused -->
+  <circle cx="994" cy="462" r="4" fill="#334155"/>
+  <text x="1006" y="466" class="pin-sm">10 T_CLK (NC)</text>
+  <circle cx="994" cy="486" r="4" fill="#334155"/>
+  <text x="1006" y="490" class="pin-sm">11 T_CS  (NC)</text>
+  <circle cx="994" cy="510" r="4" fill="#334155"/>
+  <text x="1006" y="514" class="pin-sm">12 T_DIN (NC)</text>
+  <circle cx="994" cy="534" r="4" fill="#334155"/>
+  <text x="1006" y="538" class="pin-sm">13 T_DO  (NC)</text>
+  <circle cx="994" cy="558" r="4" fill="#334155"/>
+  <text x="1006" y="562" class="pin-sm">14 T_IRQ (NC)</text>
+
+  <text x="994" y="636" class="pin-sm" fill="#9FB3CC">†SDO (MISO) is optional. Many ILI9488 boards do not tri-state MISO; leave</text>
+  <text x="994" y="652" class="pin-sm" fill="#9FB3CC"> disconnected if the screen stays white or if you later attach an SD/touch device.</text>
+
+  <!-- Direct SPI Wires ESP32 -> TFT -->
+  <line x1="775" y1="248" x2="989" y2="248" class="wire" stroke="#22D3EE"/>
+  <text x="866" y="242" text-anchor="middle" class="wlbl" fill="#22D3EE">CS · GPIO 15</text>
+
+  <line x1="775" y1="278" x2="989" y2="278" class="wire" stroke="#A78BFA"/>
+  <text x="866" y="272" text-anchor="middle" class="wlbl" fill="#A78BFA">RST · GPIO 4</text>
+
+  <line x1="775" y1="308" x2="989" y2="308" class="wire" stroke="#FB923C"/>
+  <text x="866" y="302" text-anchor="middle" class="wlbl" fill="#FB923C">DC · GPIO 2 (alt 27)</text>
+
+  <line x1="775" y1="338" x2="989" y2="338" class="wire" stroke="#4ADE80"/>
+  <text x="866" y="332" text-anchor="middle" class="wlbl" fill="#4ADE80">MOSI · GPIO 23</text>
+
+  <line x1="775" y1="368" x2="989" y2="368" class="wire" stroke="#FDE047"/>
+  <text x="866" y="362" text-anchor="middle" class="wlbl" fill="#FDE047">SCK · GPIO 18</text>
+
+  <polyline points="775,398 840,398 840,428 989,428" class="wire-thin" stroke="#94A3B8" stroke-dasharray="6,4"/>
+  <text x="874" y="422" text-anchor="middle" class="wlbl" fill="#94A3B8">MISO · GPIO 19 (opt)</text>
+
+  <!-- ==================== BOTTOM WARNINGS & PIN SUMMARY ==================== -->
+  <rect x="20" y="702" width="460" height="158" rx="10" fill="#170E12" stroke="#FF2D46" stroke-width="1.4"/>
+  <text x="38" y="726" class="note-h" fill="#FF4D64">DO NOT USE — ESP32-WROVER RESERVED PINS</text>
+  <text x="38" y="748" class="note-t"><tspan font-weight="700" fill="#FFF">GPIO 6 – 11:</tspan> Connected to internal SPI Flash — using crashes/bricks boot.</text>
+  <text x="38" y="768" class="note-t"><tspan font-weight="700" fill="#FFF">GPIO 16 – 17:</tspan> Reserved for onboard PSRAM on WROVER modules (unlike WROOM).</text>
+  <text x="38" y="788" class="note-t"><tspan font-weight="700" fill="#FFF">GPIO 34 – 39:</tspan> Input-only pins, no internal pull-up/down resistors.</text>
+  <text x="38" y="808" class="note-t"><tspan font-weight="700" fill="#FFF">GPIO 0, 2, 12, 15:</tspan> Boot strapping pins — keep loads light during reset/flash.</text>
+  <text x="38" y="832" class="pin-sm" fill="#FFB300">Tip: If Arduino IDE sticks at "Connecting...", disconnect GPIO 2 or swap TFT_DC to GPIO 27.</text>
+
+  <rect x="502" y="702" width="448" height="158" rx="10" fill="#0F1622" stroke="#243852" stroke-width="1.4"/>
+  <text x="520" y="726" class="note-h" fill="#00E5FF">MOTORCYCLE INSTALLATION &amp; SAFETY</text>
+  <text x="520" y="748" class="note-t">1. Tap an <tspan font-weight="700" fill="#FFF">ignition-switched +12V</tspan> feed (not battery direct) to avoid drain.</text>
+  <text x="520" y="768" class="note-t">2. Adjust buck converter trimmer to <tspan font-weight="700" fill="#FFF">5.00 V with a multimeter</tspan> first.</text>
+  <text x="520" y="788" class="note-t">3. Never feed 12V or 5V directly into any ESP32 GPIO (3.3V max logic).</text>
+  <text x="520" y="808" class="note-t">4. Keep SPI wires <tspan font-weight="700" fill="#FFF">&lt; 15 cm</tspan>, bundled away from ignition coil / HT lead.</text>
+  <text x="520" y="828" class="note-t">5. Use a sealed IP65 enclosure with silicone gland &amp; conformal coating.</text>
+
+  <rect x="972" y="702" width="448" height="158" rx="10" fill="#0F1622" stroke="#243852" stroke-width="1.4"/>
+  <text x="990" y="726" class="note-h" fill="#00E676">BILL OF MATERIALS (QUICK CHECK)</text>
+  <text x="990" y="748" class="note-t">• ESP32-WROVER DevKit (original ESP32 — NOT S2/S3/C3/C6)</text>
+  <text x="990" y="768" class="note-t">• 3.5" or 4.0" 480×320 SPI TFT (ILI9488, ST7796, or ILI9486)</text>
+  <text x="990" y="788" class="note-t">• LM2596 or MP1584EN 12V→5V buck (≥2A) + 2A inline fuse holder</text>
+  <text x="990" y="808" class="note-t">• 1N5822 Schottky diode, SMBJ18A TVS diode, 470 µF &amp; 100 nF caps</text>
+  <text x="990" y="828" class="note-t">• 2N2222 NPN + AO3401 P-MOSFET + 1 kΩ &amp; 10 kΩ resistors (backlight PWM)</text>
+  <text x="990" y="846" class="note-t">• Momentary waterproof handlebar switch (opt.) + ELM327 v1.5 BT Classic</text>
+</svg>
